@@ -41,15 +41,7 @@
 - Adding a duplicate catalog ID selects the first matching product. A missing ID or an add in `.idle`, `.loading`, or `.failed` throws `.unknownProduct`.
 - Removal works in every catalog state. Cart errors reach the caller and preserve the existing lines and quantities.
 
-## Milestone 5 — Repository evidence (1 point)
-
-1. Complete the root plan and worklog. Record actual agent use, decisions, and verification results in `AGENT_WORKLOG.md`.
-
-**Acceptance criteria**
-
-- `README.md`, `PLAN.md`, and `AGENT_WORKLOG.md` each exist at the package root and contain at least one byte.
-
-## Milestone 6 — Discount strategy (optional bonus, 4 points)
+## Milestone 5 — Discount strategy (optional bonus, 4 points)
 
 1. In `checkoutTotal(cart:strategy:)`, compute the subtotal, ask the injected strategy for its discount once, then validate and subtract the discount.
 
@@ -64,4 +56,4 @@
 2. Extend `ArchitectureTests` with the cart sequence above. Compare cart lines before and after rejected changes. Use `Int.max` prices to test both multiplication and addition overflow.
 3. Use offline JSON fixtures and counting test doubles. Check malformed data, transport errors, fetch counts, and the state seen inside a reload. Load a product, add it, trigger a failed reload, then remove it to verify cart independence. For the bonus, record the strategy's input and call count.
 4. Run `swift test` locally and on a clean macOS CI runner. On macOS, run `swift run ShopDemo`, reload the catalog, and check the Apple and Tea sequence against the expected subtotal and line order.
-5. Check the three root documents and record the actual verification results in the worklog.
+5. For the repository evidence point, verify that `README.md`, `PLAN.md`, and `AGENT_WORKLOG.md` exist at the package root and contain at least one byte each. Record actual agent use, decisions, and verification results in the worklog.

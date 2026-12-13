@@ -20,3 +20,10 @@
 - Codex added five offline XCTest cases covering product order, decoding without cart validation, fetch counts, and propagation of fetch and decoding errors.
 - `swift test` passed all five catalog tests and all five cart tests. The starter shop test still failed because `Shop.reload()` is scheduled for Milestone 4.
 - I reviewed and approved all code and tests for Milestone 3.
+
+## Milestone 4 — Shop state
+
+- I asked Codex to implement the presentation state. Codex made `Shop.reload()` set `.loading` before calling the injected source once, then set `.loaded` or `.failed`.
+- Codex made `Shop.add(id:)` use the first matching product in the loaded catalog and delegate to `Cart`. Removal delegates to `Cart` in every state.
+- Codex added two XCTest cases covering state transitions, cart preservation through reloads, duplicate catalog IDs, and cart errors. The local `swift test` run passed all 13 tests.
+- I reviewed and approved all code and tests for Milestone 4.
