@@ -27,3 +27,10 @@
 - Codex made `Shop.add(id:)` use the first matching product in the loaded catalog and delegate to `Cart`. Removal delegates to `Cart` in every state.
 - Codex added two XCTest cases covering state transitions, cart preservation through reloads, duplicate catalog IDs, and cart errors. The local `swift test` run passed all 13 tests.
 - I reviewed and approved all code and tests for Milestone 4.
+
+## Milestone 5 — Discount strategy (bonus)
+
+- I asked Codex to implement the bonus checkout behavior. Codex reused the cart subtotal, passed it to the injected strategy once, and accepted discounts from zero through the full subtotal.
+- Codex added three XCTest cases covering valid and invalid discounts, the subtotal passed to the strategy, and overflow before the strategy runs.
+- The local `swift test` run passed all 16 tests.
+- I reviewed and approved all code and tests for Milestone 5.
