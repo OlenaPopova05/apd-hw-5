@@ -13,3 +13,10 @@
 - Codex added four XCTest cases covering removal and re-addition, rejected operations preserving cart state, and multiplication and addition overflow.
 - `swift test` passed all five cart tests, including the starter test. The shop test still failed because `Shop.reload()` left the catalog state at `.idle`. That behavior is covered by Milestone 4.
 - I reviewed and approved all code and tests for Milestone 2.
+
+## Milestone 3 — Catalog sources
+
+- I asked Codex to implement the catalog sources. Codex used `JSONDecoder` in `LocalCatalog` and reused the same decoding path in `RemoteCatalog` after one call to the injected fetch closure per load.
+- Codex added five offline XCTest cases covering product order, decoding without cart validation, fetch counts, and propagation of fetch and decoding errors.
+- `swift test` passed all five catalog tests and all five cart tests. The starter shop test still failed because `Shop.reload()` is scheduled for Milestone 4.
+- I reviewed and approved all code and tests for Milestone 3.
